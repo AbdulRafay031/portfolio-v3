@@ -1,0 +1,4 @@
+"use client";
+import { useEffect } from "react";
+const chars="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+export function Scramble(){useEffect(()=>{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const handler=(event:Event)=>{const element=(event.target as HTMLElement).closest<HTMLElement>("[data-scramble]");if(!element)return;const original=element.dataset.original||element.textContent||"";element.dataset.original=original;let frame=0;const timer=setInterval(()=>{element.textContent=original.split("").map((char,index)=>index<frame?char:char===" "?" ":chars[Math.floor(Math.random()*chars.length)]).join("");frame+=.7;if(frame>=original.length){clearInterval(timer);element.textContent=original}},28)};document.addEventListener("pointerover",handler);return()=>document.removeEventListener("pointerover",handler)},[]);return null}

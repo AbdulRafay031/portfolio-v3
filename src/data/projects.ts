@@ -102,7 +102,7 @@ export const projects: Project[] = [
     slug: "nao-medical-task",
     title: "Language Translator Web Application",
     description:
-      "TypeScript project with a live demo — medical / robotics task workflow demonstrating integration of AI-assisted interfaces with real-world use cases.",
+      "TypeScript and Gemini API project with a live demo. TODO: confirm accurate project description.",
     categories: ["AI/ML", "Frontend"],
     tech: ["TypeScript", "Vercel", "GenerativeAI", "Gemini API"],
     links: {
