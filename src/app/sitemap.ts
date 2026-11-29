@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     })),
     { url: `${base}/case-studies/odoo`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/erp-lab`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/skills`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/experience`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/contact`, lastModified: now, changeFrequency: "yearly", priority: 0.5 },
