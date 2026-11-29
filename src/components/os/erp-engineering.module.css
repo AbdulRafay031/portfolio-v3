@@ -12,3 +12,20 @@
 .details{display:grid;grid-template-columns:1fr 1.5fr;gap:18px;align-items:center;padding:10px 0 4px;min-height:100px}.details h3{margin:5px 0;color:var(--act)}.details :global(.mono){color:var(--mu);font-size:10px}.details p{margin-bottom:5px}.note{margin-top:16px;font-size:13px}
 @media(max-width:650px){.factory{padding:8px 5px 18px}.factory svg{height:clamp(150px,29vh,240px)}.details{grid-template-columns:1fr;gap:5px;min-height:145px}.steps button{font-size:10px}.kicker :global(.mono){font-size:10px}.scrollEnabled::after{height:1000px}}
 @media(prefers-reduced-motion:reduce){.zone,.progress div{transition:none}}
+/* Close, readable framing; pin only the workflow, not the chapter heading. */
+.section{--erp-scene-height:clamp(230px,calc(100svh - 258px),610px)}
+.title{font-size:clamp(2.75rem,6vw,5.5rem);line-height:.95;letter-spacing:-.055em;margin:24px 0 30px}
+.factory{padding:0;background:radial-gradient(ellipse at 50% 45%,#26331a 0%,#131a10 45%,#0b0e0a 85%);border-radius:12px}
+.factory svg{width:100%;height:var(--erp-scene-height);max-height:none;overflow:hidden}
+.zone{opacity:.78;transition:opacity .24s,filter .24s}.zone.active{opacity:1;filter:drop-shadow(0 0 8px #cbef4a88)}
+.zone:not(.active) text{fill:#b9cb9a}.zone.active text{fill:var(--erp-label)}
+.scrollCue{bottom:8px;width:32px;height:32px}
+.scrollEnabled::after{height:clamp(1100px,200vh,1800px)}
+.scrollEnabled .sticky{top:88px}
+.details{min-height:82px;padding:5px 0 0}.details h3{font-size:clamp(1.15rem,2vw,1.65rem)}.details p{font-size:13px;line-height:1.4;margin:0 0 3px}.steps button{min-height:44px;padding:6px 4px}.progress div{transition:none}
+@media(min-width:1000px){.factory svg{width:100%;height:var(--erp-scene-height)}}
+@media(max-width:650px){.section{--erp-scene-height:clamp(205px,calc(100svh - 310px),350px)}.factory{padding:0}.factory svg{height:var(--erp-scene-height)}.details{grid-template-columns:1fr;min-height:100px;gap:4px}.details p{font-size:12px}.steps button{font-size:10px}.scrollEnabled::after{height:1100px}}
+@media(max-height:560px){.section{--erp-scene-height:clamp(140px,calc(100svh - 225px),300px)}.details{min-height:65px;grid-template-columns:1fr 1.5fr}.details :global(.mono){font-size:9px}.details p{font-size:11px}.steps button{min-height:40px}}
+@media(prefers-reduced-motion:reduce){.zone{transition:none}}
+@media(max-width:650px){.factory svg{height:auto;aspect-ratio:524/306;max-height:var(--erp-scene-height)}}
+:global(html.light) .zone:not(.active) text{fill:#364b12}
