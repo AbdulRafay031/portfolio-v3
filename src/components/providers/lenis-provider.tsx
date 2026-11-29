@@ -1,6 +1,8 @@
 "use client";
 
 import Lenis from "lenis";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef } from "react";
 
 export function LenisProvider({ children }: { children: React.ReactNode }) {
@@ -13,12 +15,9 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
 
     if (prefersReducedMotion) return;
 
-    const lenis = new Lenis({
-      smoothWheel: true,
-      lerp: 0.08,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.0,
-    });
+    gsap.registerPlugin(ScrollTrigger);
+    const lenis = new Lenis({ smoothWheel: true, lerp: 0.08, wheelMultiplier: 0.9, touchMultiplier: 1 });
+    lenis.on("scroll", ScrollTrigger.update);
 
     const raf = (time: number) => {
       lenis.raf(time);
@@ -29,6 +28,7 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
 
     return () => {
       if (rafId.current) window.cancelAnimationFrame(rafId.current);
+      lenis.off("scroll", ScrollTrigger.update);
       lenis.destroy();
     };
   }, []);
