@@ -1,0 +1,5 @@
+"use client";
+
+import Image from "next/image"; import Link from "next/link"; import { useRef } from "react";
+type Props={slug:string;title:string;description:string;image?:string;video?:string;index:number};
+export function ProjectCard({slug,title,description,image,video,index}:Props){const ref=useRef<HTMLVideoElement>(null);return <Link href={`/projects/${slug}`} className="work-card" data-cursor="View" onPointerEnter={()=>ref.current?.play().catch(()=>{})} onPointerLeave={()=>{if(ref.current){ref.current.pause();ref.current.currentTime=0}}}><div className="work-media">{image?<Image src={image} alt={`${title} project interface`} fill sizes="(max-width: 800px) 100vw, 50vw"/>:<div className="work-placeholder mono-label">Preview asset pending</div>}{video&&<video ref={ref} muted loop playsInline preload="none" poster={image}/>}<span className="browser-dots">● ● ●</span></div><div className="work-info"><span className="mono-label">0{index+1} / Selected work</span><h3>{title}</h3><p>{description}</p></div></Link>}
