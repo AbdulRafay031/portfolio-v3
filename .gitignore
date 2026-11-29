@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Documentation: only README.md is tracked
+*.md
+!README.md
+# Share the empty configuration template, never real keys
+!.env.example
