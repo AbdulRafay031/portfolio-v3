@@ -1,1 +1,4 @@
-import Link from 'next/link';import {Heading,Marquee,Tags} from '@/components/os/shared';import SkillTabs from '@/components/os/skill-tabs';import {skillGroups} from '@/data/skills';export const metadata={title:'Skills | Abdul Rafay'};export default function Skills(){return <><section className="wrap section"><Heading label="04 / SKILLS · 6 DOMAINS" title="Tools are only the beginning."/><SkillTabs/></section><Marquee/><section className="wrap section"><h2>Everything, at a glance.</h2><div className="grid3" style={{marginTop:24}}>{skillGroups.map(s=><article className="panel" key={s.title}><h3>{s.title}</h3><Tags items={s.skills.map(x=>x.name)}/></article>)}</div><Link href="/projects" className="btn primary actions">See the work →</Link></section></>}
+import SkillsEcosystem from './skills-ecosystem';
+import './skills.css';
+export const metadata={title:'Skills | Abdul Rafay'};
+export default function Skills(){return <SkillsEcosystem/>}
