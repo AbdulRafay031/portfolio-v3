@@ -34,10 +34,10 @@ export const projects: Project[] = [
 },
   {
     slug: "fatimaz",
-    title: "FatimaZ — E-Commerce Platform",
+    title: "Fatimaz — Multi-Vendor E-Commerce Ecosystem",
     description:
-      "AI-enabled fashion commerce platform connecting the storefront, customer portal and centralized admin operations. Includes product discovery, AI Stylist, virtual try-on, inventory and order workflows.",
-    impact: "Client project · In development",
+      "Complete multi-vendor e-commerce product for my largest client, delivered through department-wise business discovery, functional analysis, module and phase planning, and AI-assisted development. Connects storefront, customer portal, centralized admin, inventory and order workflows, with AI Stylist and virtual try-on.",
+    impact: "Flagship client project · Complete product implementation",
     categories: ["E-Commerce", "Full-Stack", "Next.js", "AI/ML"],
     tech: ["Next.js", "React", "Node.js", "MongoDB", "Redux", "Tailwind CSS"],
     featured: true,
