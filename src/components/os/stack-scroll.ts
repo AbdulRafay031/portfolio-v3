@@ -2,7 +2,7 @@ const clamp=(n:number)=>Math.max(0,Math.min(1,n));
 export function mountStackScroll(root:HTMLElement,scene:HTMLElement,onActive:(index:number)=>void){
  const frame=root.querySelector<HTMLElement>('.assembly-wrap')!;
  const cards=Array.from(scene.querySelectorAll<HTMLElement>('[data-stack-card]'));
- const media=window.matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
+ const media=window.matchMedia('(prefers-reduced-motion: no-preference)');
  let raf=0, last=-1;
  const metrics=()=>({start:root.getBoundingClientRect().top+window.scrollY-76,travel:Math.max(1,root.clientHeight-frame.offsetHeight)});
  function render(){
