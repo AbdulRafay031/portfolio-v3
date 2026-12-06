@@ -5,10 +5,10 @@ import { z } from "zod";
 export const runtime = "nodejs";
 
 const schema = z.object({
-  name: z.string().min(2).max(80),
-  email: z.string().email(),
-  subject: z.string().min(1).max(120),
-  message: z.string().min(10).max(500),
+  name: z.string().trim().min(2).max(80),
+  email: z.string().trim().email(),
+  subject: z.string().trim().min(1).max(120),
+  message: z.string().trim().min(10).max(500),
   website: z.string().optional(), // honeypot
 });
 
@@ -50,7 +50,7 @@ export async function POST(req: Request) {
   try {
     if(rateLimited(req)) return Response.json({success:false,error:"Too many attempts. Please try again in a minute."},{status:429});
     if(Number(req.headers.get("content-length")||0)>8192) return Response.json({success:false,error:"Request too large"},{status:413});
-    const body = await req.json();
+    const body = await req.json().catch(()=>null);
     const parsed = schema.safeParse(body);
     if (!parsed.success) {
       return Response.json(
@@ -64,12 +64,12 @@ export async function POST(req: Request) {
       return Response.json({ success: true });
     }
 
-    const serviceId = trimEnv(process.env.EMAILJS_SERVICE_ID);
-    const templateId = trimEnv(process.env.EMAILJS_TEMPLATE_ID);
-    const publicKey = trimEnv(process.env.EMAILJS_PUBLIC_KEY);
-    const privateKey = trimEnv(process.env.EMAILJS_PRIVATE_KEY);
+    const serviceId = trimEnv(process.env.EMAILJS_SERVICE_ID || process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID);
+    const templateId = trimEnv(process.env.EMAILJS_TEMPLATE_ID || process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID);
+    const publicKey = trimEnv(process.env.EMAILJS_PUBLIC_KEY || process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || process.env.EMAILJS_USER_ID);
+    const privateKey = trimEnv(process.env.EMAILJS_PRIVATE_KEY || process.env.EMAILJS_ACCESS_TOKEN);
 
-    if (!serviceId || !templateId || !publicKey || !privateKey) {
+    if (!serviceId || !templateId || !publicKey) {
       return Response.json(
         { success: false, error: "Server email is not configured" },
         { status: 500 }
@@ -93,7 +93,7 @@ export async function POST(req: Request) {
 
     await emailjs.send(serviceId, templateId, templateParams, {
       publicKey,
-      privateKey,
+      ...(privateKey ? { privateKey } : {}),
     });
 
     return Response.json({ success: true });
@@ -105,7 +105,8 @@ export async function POST(req: Request) {
       typeof (e as { status: unknown }).status === "number"
         ? (e as { status: number }).status
         : 500;
-    const msg = errorMessageFromUnknown(e);
+    console.error("EmailJS delivery failed:", status, errorMessageFromUnknown(e));
+    const msg = "Email delivery failed. Please retry or email Rafay directly.";
     return Response.json({ success: false, error: msg }, { status: status >= 400 && status < 600 ? status : 500 });
   }
 }

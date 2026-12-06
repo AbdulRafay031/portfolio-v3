@@ -38,4 +38,4 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## Portfolio chatbot (Gemini)
 
-Paste your Google AI Studio API key into `GEMINI_API_KEY` in `.env.local`, then run `npm ci` and `npm run dev`. Gemini is preferred; the default model is `gemini-flash-latest`. Set `GEMINI_MODEL` if your account requires another model. For Vercel, set `GEMINI_API_KEY` in project environment variables and redeploy. Never commit credentials. The agent uses server-side streaming and an instance-local rate limit; this is not a distributed abuse protection system.
+Paste your Google AI Studio API key into `GEMINI_API_KEY` in `.env.local`, then run `npm ci` and `npm run dev`. Gemini is preferred; the default model is `gemini-flash-latest`. Set `GEMINI_MODEL` if your account requires another model. For Vercel, set `GEMINI_API_KEY` in project environment variables and redeploy. Never commit credentials. The agent answers common questions from local portfolio data and uses server-side Gemini for other questions. It uses an instance-local rate limit, not distributed abuse protection. See V10-INTEGRATION-SETUP.md for contact and chatbot setup.
