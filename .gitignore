@@ -30,7 +30,7 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files (including .env.example)
 .env*
 
 # vercel
@@ -43,5 +43,6 @@ next-env.d.ts
 # Documentation: only README.md is tracked
 *.md
 !README.md
-# Share the empty configuration template, never real keys
-!.env.example
+
+# PDF files
+*.pdf
