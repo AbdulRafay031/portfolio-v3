@@ -28,7 +28,7 @@ export const projects: Project[] = [
     impact: "Academic capstone project · Full-stack development · Real-world problem solving",
     categories: ["Full-Stack", "Frontend", "API/Backend"],
     tech: ["Next.js", "PostgreSQL", "Prisma", "JavaScript"],
-    image: "/work/fyp-project.png",
+    image: "/work/fyp-project.jpeg",
     links: {
       live: "https://fyp-ten-delta.vercel.app",
       github: "https://github.com/huzidev/FYP",
