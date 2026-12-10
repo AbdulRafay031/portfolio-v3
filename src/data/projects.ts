@@ -58,7 +58,7 @@ export const projects: Project[] = [
     categories: ["Finance", "Full-Stack", "Frontend", "API/Backend"],
     tech: ["React", "Node.js", "Express", "MongoDB", "Axios", "Redux"],
     featured: true,
-    image: "/work/erp-management-application.png",
+    image: "/work/erp-management-application.jpeg",
     links: {
       live: "https://fatimaz-shop-app.vercel.app/",
       github: "https://github.com/AbdulRafay031/LedgerApp.git",
@@ -73,7 +73,7 @@ export const projects: Project[] = [
     categories: ["AI/ML", "Full-Stack"],
     tech: ["Python", "AI", "Agentic AI", "Tool-calling", "LLMs"],
     featured: true,
-    image: "/work/personal-ai-fte-employee.png",
+    image: "/work/personal-ai-fte-employee.jpeg",
     links: {
       github: "https://github.com/AbdulRafay031/Personal-AI-Employee-FTEs",
     },
@@ -86,7 +86,7 @@ export const projects: Project[] = [
     impact: "AI-powered planning · Smart recommendations · Productivity focused",
     categories: ["AI/ML", "Full-Stack"],
     tech: ["Python", "OpenAI", "AI", "Next.js", "React", "Automation"],
-    image: "/work/ai-powered-grocery.png",
+    image: "/work/ai-powered-grocery.jpeg",
     links: {
       github: "https://github.com/AbdulRafay031/AI-Powered_Grocery-Planner",
     },
@@ -98,7 +98,7 @@ export const projects: Project[] = [
       "Hackathon project with deployed demo; robotics / VLA-oriented branch work demonstrating rapid prototyping and deployment skills.",
     categories: ["AI/ML", "Frontend"],
     tech: ["Shell", "Vercel", "Hackathon"],
-    image: "/work/robotics-book.png",
+    image: "/work/robotics-book.jpeg",
     links: {
       live: "https://hackathon1-book-rho.vercel.app",
       github: "https://github.com/AbdulRafay031/Hackathon1-Book",
@@ -111,7 +111,7 @@ export const projects: Project[] = [
       "TypeScript and Gemini API project with a live demo. TODO: confirm accurate project description.",
     categories: ["AI/ML", "Frontend"],
     tech: ["TypeScript", "Vercel", "GenerativeAI", "Gemini API"],
-    image: "/work/language-translator-web.png",
+    image: "/work/language-translator-web.jpeg",
     links: {
       live: "https://nao-medical-task.vercel.app",
       github: "https://github.com/AbdulRafay031/Nao-Medical-Task",
@@ -124,7 +124,7 @@ export const projects: Project[] = [
       "My previous Next.js portfolio — reference project before the v3 redesign. Built with EmailJS contact form and Tailwind CSS.",
     categories: ["Frontend", "Next.js"],
     tech: ["Next.js", "Tailwind CSS", "EmailJS"],
-    image: "/work/portfolio-project.png",
+    image: "/work/portfolio-project.jpeg",
     links: {
       github: "https://github.com/AbdulRafay031",
     },
